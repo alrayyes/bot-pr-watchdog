@@ -20,8 +20,9 @@ goes green), its tracking issue closes on its own.
   Actions workflow.
 - To develop it: [bun](https://bun.sh) 1.3.5 (pinned below 1.4 — see
   `CONTRIBUTING.md`), `bash`, [`gh`](https://cli.github.com/),
-  [`jq`](https://jqlang.org/), [`shellcheck`](https://www.shellcheck.net/),
-  [`actionlint`](https://github.com/rhysd/actionlint), and
+  [`jq`](https://jqlang.org/), Docker (for
+  [`shellcheck`](https://www.shellcheck.net/) and
+  [`actionlint`](https://github.com/rhysd/actionlint)), and
   [bats-core](https://bats-core.readthedocs.io/) 1.10.0+ (not your OS
   package — see `CONTRIBUTING.md`).
 - A `RELEASE_TOKEN` repo secret: a fine-grained PAT with account-wide "all

@@ -42,12 +42,11 @@ jobs:
       - run: bun run lint:md
       - name: sort-package-json
         run: bunx sort-package-json --check
+      # The images .github/shellcheck and .github/actionlint pin, as the hooks run them.
       - name: shellcheck
-        run: shellcheck -x scripts/*.sh
+        run: ./scripts/hook-tool.sh shellcheck -x scripts/*.sh
       - name: actionlint
-        uses: docker://rhysd/actionlint@sha256:887a259a5a534f3c4f36cb02dca341673c6089431057242cdc931e9f133147e9 # 1.7.7
-        with:
-          args: -color
+        run: ./scripts/hook-tool.sh actionlint -color
 
   # Works out whether a pull request touched what the audit reads. A skipped job reports
   # success, so branch protection can still require the audit; a `paths:` filter on the

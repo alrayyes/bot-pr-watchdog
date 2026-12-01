@@ -5,7 +5,7 @@ pre-commit:
   jobs:
     - name: shellcheck
       glob: "*.sh"
-      run: shellcheck -x {staged_files}
+      run: ./scripts/hook-tool.sh shellcheck -x {staged_files}
 
     - name: prettier
       glob: "*.{md,yml,yaml}"
@@ -31,13 +31,16 @@ commit-msg:
 pre-push:
   parallel: true
   jobs:
+    - name: hook-tool
+      run: ./scripts/test-hook-tool.sh && ./scripts/hook-tool.sh shellcheck scripts/hook-tool.sh scripts/test-hook-tool.sh
+
     - name: shellcheck
-      run: shellcheck -x scripts/*.sh
+      run: ./scripts/hook-tool.sh shellcheck -x scripts/*.sh
 
     # Reads the whole workflow set, so it can't take a staged list and
     # doesn't belong in pre-commit.
     - name: actionlint
-      run: actionlint
+      run: ./scripts/hook-tool.sh actionlint
 
     - name: bats
       run: bats tests/*.bats
