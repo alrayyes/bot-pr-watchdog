@@ -42,6 +42,8 @@ pre-push:
     - name: actionlint
       run: ./scripts/hook-tool.sh actionlint
 
+    # Stays on the host: the tests run watchdog.sh against the host's own jq, and
+    # the official bats/bats image has none. No maintained image carries both.
     - name: bats
       run: bats tests/*.bats
 
