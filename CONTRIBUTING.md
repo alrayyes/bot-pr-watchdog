@@ -10,8 +10,10 @@
   open as of this writing). Regenerate the lockfile with 1.3.5 specifically
   if you ever need to.
 - `bash` 5+, [`gh`](https://cli.github.com/) (authenticated), [`jq`](https://jqlang.org/)
-- [`shellcheck`](https://www.shellcheck.net/) and
-  [`actionlint`](https://github.com/rhysd/actionlint) — both run in hooks and CI
+- Docker, for [`shellcheck`](https://www.shellcheck.net/) and
+  [`actionlint`](https://github.com/rhysd/actionlint): `scripts/hook-tool.sh` runs
+  both, in hooks and CI, from the images `.github/shellcheck` and
+  `.github/actionlint` pin
 - [bats-core](https://bats-core.readthedocs.io/) 1.10.0+, installed from a
   tagged release rather than your OS package (Ubuntu ships 1.2.1, too old):
 
@@ -30,8 +32,8 @@ bunx lefthook install
 ## Running things locally
 
 ```sh
-shellcheck -x scripts/*.sh
-actionlint
+./scripts/hook-tool.sh shellcheck -x scripts/*.sh
+./scripts/hook-tool.sh actionlint
 bats tests/*.bats
 KCOV_OUT=$PWD/out/kcov bats tests/*.bats   # optional: trace the script with kcov (CI builds v43)
 bun run format:check   # prettier --check on *.md/*.yml/*.yaml
