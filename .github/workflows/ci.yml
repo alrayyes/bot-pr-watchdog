@@ -136,6 +136,7 @@ jobs:
         run: |
           mkdir -p site/reports/tests site/reports/coverage
           cp out/junit/report.xml site/reports/tests/junit.xml
+          python3 scripts/tests-index.py site/reports/tests
           cp -R out/coverage/kcov-merged/. site/reports/coverage/
           cp out/coverage/kcov-merged/cobertura.xml site/reports/coverage/coverage.xml
           cat >site/reports/index.html <<HTML
